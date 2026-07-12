@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FatFormer Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="noise"></div>
+  <main class="page">
+    <section class="shell">
+      <header class="hero">
+        <p class="eyebrow">FatFormer</p>
+        <h1>Diffusion-Aware Forgery Detection</h1>
+        <p class="subtitle">Detect real vs AI-generated images with high confidence</p>
+      </header>
+
+      <div class="grid">
+        <section class="panel panel--upload">
+          <div id="dropzone" class="dropzone" aria-label="Upload image" role="button">
+            <input id="fileInput" type="file" accept="image/*" hidden />
+            <div class="dropzone__content">
+              <div class="icon">^</div>
+              <div>
+                <p class="dropzone__title">Drag &amp; drop or click to upload</p>
+                <p class="dropzone__hint">JPG, PNG, or WEBP</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="detectBtn" class="btn" disabled>Detect AI Image</button>
+            <div id="spinner" class="spinner" hidden></div>
+          </div>
+
+          <p class="error" id="error" hidden></p>
+        </section>
+
+        <section class="panel panel--preview">
+          <div class="preview" id="preview" hidden>
+            <img id="previewImage" alt="Preview" />
+          </div>
+
+          <div id="result" class="result" hidden>
+            <div class="result__badge" id="badge">REAL</div>
+            <div class="result__meta">
+              <p class="result__label">Confidence</p>
+              <p class="result__value" id="confidenceValue">0%</p>
+            </div>
+            <div class="progress">
+              <div id="progressBar" class="progress__bar"></div>
+            </div>
+            <div class="probs" id="probabilities"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
